@@ -1,0 +1,42 @@
+<h1>{{titulo_pagina}}</h1>
+
+<ul class="nav nav-fill mb-4">
+    <li class="nav-item">
+        <a class="nav-link" href="/"><i class="bi bi-card-list"></i> Sistema de Receitas</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/sobre"><i class="bi bi-info-circle"></i> Sobre</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/receita/nova"><i class="bi bi-plus-circle"></i> Nova Receita</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" href="/receita/pesquisa"><i class="bi bi-search"></i> Pesquisar Receita</a>
+    </li>
+</ul>
+
+<form method="GET" action="/receita/pesquisa" class="mb-4">
+    <div class="input-group">
+        <input type="text" class="form-control" name="termo" placeholder="Pesquisa por título da receita" value="{{termo}}">
+        <button class="btn btn-primary" type="submit">Pesquisar</button>
+    </div>
+</form>
+
+{{#if termo}}
+    {{#if resultados.length}}
+        <h3>Lista de Receitas</h3>
+        <ul class="list-group">
+            {{#each resultados}}
+            <li class="list-group-item">
+                <a href="/receita/consulta/{{this.id}}">{{this.titulo}}</a>
+            </li>
+            {{/each}}
+        </ul>
+    {{else}}
+        <p>Nenhuma receita a ser exibida no momento.</p>
+    {{/if}}
+{{else}}
+    <p>Nenhuma receita a ser exibida no momento.</p>
+{{/if}}
+
+<a href="/" class="btn btn-secondary mt-3"><i class="bi bi-arrow-left"></i> Voltar</a>

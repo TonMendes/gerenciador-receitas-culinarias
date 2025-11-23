@@ -1,0 +1,40 @@
+<h1>{{titulo_pagina}}</h1>
+
+<ul class="nav nav-fill mb-4">
+    <li class="nav-item">
+        <a class="nav-link active" href="/"><i class="bi bi-card-list"></i> Sistema de Receitas</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/sobre"><i class="bi bi-info-circle"></i> Sobre</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/receita/nova"><i class="bi bi-plus-circle"></i> Nova Receita</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/receita/pesquisa"><i class="bi bi-search"></i> Pesquisar Receita</a>
+    </li>
+</ul>
+
+{{#if receitas.length}}
+    <div class="row">
+        {{#each receitas}}
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{this.titulo}}</h5>
+                    <p class="card-text">Tempo de preparo: {{this.tempoPreparo}} minutos</p>
+                </div>
+                <div class="card-footer">
+                    <a href="/receita/consulta/{{this.id}}" class="btn btn-info btn-sm"><i class="bi bi-eye"></i> Ver Detalhes</a>
+                    <a href="/receita/altera/{{this.id}}" class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i> Alterar</a>
+                    <a href="/receita/exclui/{{this.id}}" class="btn btn-danger btn-sm"><i class="bi bi-x-circle"></i> Excluir</a>
+                </div>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+{{else}}
+    <div class="alert alert-info">
+        Nenhuma receita cadastrada no momento.
+    </div>
+{{/if}}

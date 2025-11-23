@@ -1,0 +1,9 @@
+.card {
+    width: 100%;
+}
+
+.card-footer {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}

@@ -1,0 +1,29 @@
+<h1>{{titulo_pagina}}</h1>
+
+<ul class="nav nav-fill mb-4">
+    <li class="nav-item">
+        <a class="nav-link" href="/"><i class="bi bi-card-list"></i> Sistema de Receitas</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/sobre"><i class="bi bi-info-circle"></i> Sobre</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/receita/nova"><i class="bi bi-plus-circle"></i> Nova Receita</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/receita/pesquisa"><i class="bi bi-search"></i> Pesquisar Receita</a>
+    </li>
+</ul>
+
+<h2>{{receita.titulo}}</h2>
+
+<h4>Tempo de Preparo</h4>
+<p>{{receita.tempoPreparo}} minutos</p>
+
+<h4>Ingredientes</h4>
+<pre>{{receita.ingredientes}}</pre>
+
+<h4>Modo de Preparo</h4>
+<pre>{{receita.modoPreparo}}</pre>
+
+<a href="/" class="btn btn-secondary mt-3"><i class="bi bi-arrow-left"></i> Voltar</a>
